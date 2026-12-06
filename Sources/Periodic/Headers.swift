@@ -1,3 +1,9 @@
+//
+//  Headers.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 /// A row of weekday symbols aligned with the columns of a ``Month`` grid.
@@ -18,12 +24,12 @@ public struct WeekdaySymbols: View {
     }
 
     public var body: some View {
-        let symbols = switch width {
-        case .narrow: calendar.veryShortStandaloneWeekdaySymbols
-        case .abbreviated: calendar.shortStandaloneWeekdaySymbols
+        let symbols = switch self.width {
+        case .narrow: self.calendar.veryShortStandaloneWeekdaySymbols
+        case .abbreviated: self.calendar.shortStandaloneWeekdaySymbols
         }
         // Symbols start on Sunday; rotate so the first column is the calendar's first weekday.
-        let offset = calendar.firstWeekday - 1
+        let offset = self.calendar.firstWeekday - 1
         let ordered = Array(symbols[offset...] + symbols[..<offset])
 
         HStack(spacing: 0) {
@@ -51,8 +57,11 @@ public struct MonthTitle: View {
     }
 
     public var body: some View {
-        let month = month ?? displayedMonth ?? .current(in: calendar)
-        Text(month.firstDay.startDate(in: calendar), format: calendar.formatStyle(.dateTime.month(.wide).year()))
-            .accessibilityAddTraits(.isHeader)
+        let month = month ?? self.displayedMonth ?? .current(in: self.calendar)
+        Text(
+            month.firstDay.startDate(in: self.calendar),
+            format: self.calendar.formatStyle(.dateTime.month(.wide).year())
+        )
+        .accessibilityAddTraits(.isHeader)
     }
 }

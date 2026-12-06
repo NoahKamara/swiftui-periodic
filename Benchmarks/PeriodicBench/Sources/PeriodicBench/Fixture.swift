@@ -1,3 +1,9 @@
+//
+//  Fixture.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Periodic
 import SwiftUI
 
@@ -26,7 +32,7 @@ final class FixtureModel {
 
     func loadEvents(calendar: Calendar) {
         guard let visible else { return }
-        events = Self.makeEvents(in: visible, seed: seed, calendar: calendar)
+        self.events = Self.makeEvents(in: visible, seed: self.seed, calendar: calendar)
     }
 
     /// Deterministic 0–3 events per day, varying with `seed`.
@@ -56,12 +62,16 @@ struct FixtureView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("tick \(model.tick)")
+            Text("tick \(self.model.tick)")
                 .font(.caption.monospaced())
                 .foregroundStyle(.secondary)
 
-            if model.isShown {
-                CalendarView(selection: $model.selection, displayedMonth: $model.month, visibleRange: $model.visible) {
+            if self.model.isShown {
+                CalendarView(
+                    selection: self.$model.selection,
+                    displayedMonth: self.$model.month,
+                    visibleRange: self.$model.visible
+                ) {
                     MonthTitle()
                         .font(.title2.bold())
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,9 +79,9 @@ struct FixtureView: View {
                     WeekdaySymbols()
                     Month { day in
                         Day(day) {
-                            EventDots(events: model.events[day] ?? [])
+                            EventDots(events: self.model.events[day] ?? [])
                         }
-                        .accessibilityValue("\(model.events[day]?.count ?? 0) events")
+                        .accessibilityValue("\(self.model.events[day]?.count ?? 0) events")
                     }
                 }
                 .calendarDayStyle(CountingDayStyle())
@@ -80,7 +90,7 @@ struct FixtureView: View {
             Spacer(minLength: 0)
         }
         .padding()
-        .onChange(of: model.visible) { model.loadEvents(calendar: calendar) }
+        .onChange(of: self.model.visible) { self.model.loadEvents(calendar: self.calendar) }
     }
 }
 
@@ -90,7 +100,7 @@ struct EventDots: View {
     var body: some View {
         let _ = Probe.decorationBodies += 1
         HStack(spacing: 2) {
-            ForEach(events) { event in
+            ForEach(self.events) { event in
                 Circle().fill(event.color).frame(width: 5, height: 5)
             }
         }

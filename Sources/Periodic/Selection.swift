@@ -1,3 +1,9 @@
+//
+//  Selection.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Observation
 import SwiftUI
 
@@ -45,7 +51,9 @@ final class SelectionCoordinator {
     @Observable
     final class Flag {
         var isSelected: Bool
-        init(isSelected: Bool) { self.isSelected = isSelected }
+        init(isSelected: Bool) {
+            self.isSelected = isSelected
+        }
     }
 
     /// Reading this from a view body makes the view depend on `date` only.
@@ -54,21 +62,21 @@ final class SelectionCoordinator {
             return flag.isSelected
         }
         let flag = Flag(isSelected: selected.contains(date))
-        flags[date] = flag
+        self.flags[date] = flag
         return flag.isSelected
     }
 
     func select(_ date: CalendarDate) {
-        binding?.select(date)
+        self.binding?.select(date)
     }
 
     /// Flips the flags of days whose selection state changed.
     func sync(_ newValue: Set<CalendarDate>) {
-        guard newValue != selected else { return }
-        for date in selected.symmetricDifference(newValue) {
-            flags[date]?.isSelected = newValue.contains(date)
+        guard newValue != self.selected else { return }
+        for date in self.selected.symmetricDifference(newValue) {
+            self.flags[date]?.isSelected = newValue.contains(date)
         }
-        selected = newValue
+        self.selected = newValue
     }
 }
 
@@ -81,10 +89,10 @@ struct SelectionSync: View {
     var body: some View {
         // Keep the coordinator writing through the newest binding. Runs whenever
         // CalendarView passes a new one.
-        let _ = coordinator.binding = binding
+        let _ = self.coordinator.binding = self.binding
         Color.clear
-            .onChange(of: binding.selectedDates, initial: true) { _, dates in
-                coordinator.sync(dates)
+            .onChange(of: self.binding.selectedDates, initial: true) { _, dates in
+                self.coordinator.sync(dates)
             }
     }
 }

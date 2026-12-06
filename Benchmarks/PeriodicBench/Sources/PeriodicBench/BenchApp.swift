@@ -1,3 +1,9 @@
+//
+//  BenchApp.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Foundation
 import SwiftUI
 #if os(macOS)
@@ -16,18 +22,18 @@ struct BenchApp: App {
 
     init() {
         setvbuf(stdout, nil, _IOLBF, 0)
-        #if os(macOS)
+#if os(macOS)
         // Unbundled executables start as background apps without a window.
         DispatchQueue.main.async {
             NSApp.setActivationPolicy(.regular)
             NSApp.activate()
         }
-        #endif
+#endif
     }
 
     var body: some Scene {
         WindowGroup("PeriodicBench") {
-            FixtureView(model: model)
+            FixtureView(model: self.model)
                 .task {
                     guard CommandLine.arguments.contains("-bench") else { return }
                     let report = await BenchRunner(model: model).run()
@@ -38,12 +44,12 @@ struct BenchApp: App {
                     fflush(stdout)
                     exit(0)
                 }
-                #if os(macOS)
+#if os(macOS)
                 .frame(width: 420, height: 560)
-                #endif
+#endif
         }
-        #if os(macOS)
+#if os(macOS)
         .windowResizability(.contentSize)
-        #endif
+#endif
     }
 }

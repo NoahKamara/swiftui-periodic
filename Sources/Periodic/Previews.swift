@@ -1,3 +1,9 @@
+//
+//  Previews.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 #if DEBUG
 import SwiftUI
 
@@ -34,7 +40,7 @@ private struct EventCalendarDemo: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            CalendarView(selection: $selection, displayedMonth: $month, visibleRange: $visible) {
+            CalendarView(selection: self.$selection, displayedMonth: self.$month, visibleRange: self.$visible) {
                 MonthTitle()
                     .font(.title2.bold())
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -43,26 +49,26 @@ private struct EventCalendarDemo: View {
                 Month { day in
                     Day(day) {
                         HStack(spacing: 2) {
-                            ForEach(events[day] ?? []) { event in
+                            ForEach(self.events[day] ?? []) { event in
                                 Circle().fill(event.color).frame(width: 5, height: 5)
                             }
                         }
                     }
-                    .accessibilityValue("\(events[day]?.count ?? 0) events")
+                    .accessibilityValue("\(self.events[day]?.count ?? 0) events")
                 }
             }
-            .task(id: visible) {
+            .task(id: self.visible) {
                 guard let visible else { return }
-                events = await loadDemoEvents(in: visible, calendar: calendar)
+                self.events = await loadDemoEvents(in: visible, calendar: self.calendar)
             }
 
             HStack {
                 Button("Today") {
-                    month = .current()
-                    selection = .today()
+                    self.month = .current()
+                    self.selection = .today()
                 }
                 Spacer()
-                Text(selection.map { "\($0.year)-\($0.month)-\($0.day)" } ?? "No selection")
+                Text(self.selection.map { "\($0.year)-\($0.month)-\($0.day)" } ?? "No selection")
                     .foregroundStyle(.secondary)
             }
             .padding()
@@ -80,7 +86,8 @@ private struct SquareDayStyle: CalendarDayStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.callout.monospacedDigit())
-            .foregroundStyle(configuration.isSelected ? AnyShapeStyle(.white) : configuration.isInDisplayedMonth ? AnyShapeStyle(.primary) : AnyShapeStyle(.quaternary))
+            .foregroundStyle(configuration.isSelected ? AnyShapeStyle(.white) : configuration
+                .isInDisplayedMonth ? AnyShapeStyle(.primary) : AnyShapeStyle(.quaternary))
             .frame(maxWidth: .infinity, minHeight: 44)
             .background {
                 RoundedRectangle(cornerRadius: 8)

@@ -1,3 +1,9 @@
+//
+//  GridCache.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Foundation
 
 /// Calendar-dependent facts about one cell of a month grid, computed once per
@@ -12,10 +18,11 @@ struct GridDay {
 
     init(_ date: CalendarDate, calendar: Calendar, locale: Locale) {
         self.date = date
-        start = date.startDate(in: calendar)
-        label = start.formatted(calendar.formatStyle(.dateTime.day()).locale(locale))
-        accessibilityLabel = start.formatted(calendar.formatStyle(.dateTime.weekday(.wide).month(.wide).day()).locale(locale))
-        isWeekend = calendar.isDateInWeekend(start)
+        self.start = date.startDate(in: calendar)
+        self.label = self.start.formatted(calendar.formatStyle(.dateTime.day()).locale(locale))
+        self.accessibilityLabel = self.start
+            .formatted(calendar.formatStyle(.dateTime.weekday(.wide).month(.wide).day()).locale(locale))
+        self.isWeekend = calendar.isDateInWeekend(self.start)
     }
 }
 
@@ -40,10 +47,10 @@ enum GridCache {
             return days
         }
         let days = month.gridDays(in: calendar).map { GridDay($0, calendar: calendar, locale: locale) }
-        if grids.count >= capacity {
-            grids.removeAll(keepingCapacity: true)
+        if self.grids.count >= self.capacity {
+            self.grids.removeAll(keepingCapacity: true)
         }
-        grids[key] = days
+        self.grids[key] = days
         return days
     }
 }

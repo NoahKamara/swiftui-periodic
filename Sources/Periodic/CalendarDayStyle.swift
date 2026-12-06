@@ -1,3 +1,9 @@
+//
+//  CalendarDayStyle.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 /// The appearance of every ``Day`` in a view hierarchy.
@@ -30,13 +36,17 @@ public struct CalendarDayStyleConfiguration {
     /// The day number, formatted for the environment locale and calendar.
     public struct Label: View {
         let text: String
-        public var body: some View { Text(text) }
+        public var body: some View {
+            Text(self.text)
+        }
     }
 
     /// The content passed to ``Day/init(_:decoration:)``, such as event dots.
     public struct Decoration: View {
         let content: AnyView
-        public var body: some View { content }
+        public var body: some View {
+            self.content
+        }
     }
 
     public let date: CalendarDate
@@ -53,7 +63,7 @@ public struct CalendarDayStyleConfiguration {
 /// The default day style: a circular selection highlight, today in the tint
 /// color, and the decoration below the number.
 public struct AutomaticCalendarDayStyle: CalendarDayStyle {
-    nonisolated public init() {}
+    public nonisolated init() {}
 
     // This body is built once per visible day, so it uses as few modifiers as
     // possible: one font, one opacity (on the decoration only; dimmed labels use
@@ -62,7 +72,7 @@ public struct AutomaticCalendarDayStyle: CalendarDayStyle {
         VStack(spacing: 3) {
             configuration.label
                 .font(.body.weight(configuration.isToday ? .semibold : .regular).monospacedDigit())
-                .foregroundStyle(foreground(configuration))
+                .foregroundStyle(self.foreground(configuration))
                 .frame(width: 36, height: 36)
                 .background {
                     if configuration.isSelected {
@@ -71,7 +81,7 @@ public struct AutomaticCalendarDayStyle: CalendarDayStyle {
                 }
             configuration.decoration
                 .frame(height: 6)
-                .opacity(decorationOpacity(configuration))
+                .opacity(self.decorationOpacity(configuration))
         }
     }
 
@@ -96,13 +106,15 @@ public struct AutomaticCalendarDayStyle: CalendarDayStyle {
     }
 }
 
-extension CalendarDayStyle where Self == AutomaticCalendarDayStyle {
-    public static var automatic: Self { AutomaticCalendarDayStyle() }
+public extension CalendarDayStyle where Self == AutomaticCalendarDayStyle {
+    static var automatic: Self {
+        AutomaticCalendarDayStyle()
+    }
 }
 
-extension View {
+public extension View {
     /// Sets the style for days within this view.
-    public func calendarDayStyle(_ style: some CalendarDayStyle) -> some View {
+    func calendarDayStyle(_ style: some CalendarDayStyle) -> some View {
         environment(\.calendarDayStyle, style)
     }
 }

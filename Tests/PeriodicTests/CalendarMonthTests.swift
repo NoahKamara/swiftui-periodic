@@ -1,6 +1,12 @@
+//
+//  CalendarMonthTests.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Foundation
-import Testing
 @testable import Periodic
+import Testing
 
 private func gregorian(firstWeekday: Int, timeZone: String = "Europe/Berlin") -> Calendar {
     var calendar = Calendar(identifier: .gregorian)
@@ -9,7 +15,7 @@ private func gregorian(firstWeekday: Int, timeZone: String = "Europe/Berlin") ->
     return calendar
 }
 
-@Suite struct CalendarMonthTests {
+struct CalendarMonthTests {
     @Test func gridStartsOnSundayWhenFirstWeekdayIsSunday() {
         // December 1, 2026 is a Tuesday.
         let days = CalendarMonth(year: 2026, month: 12).gridDays(in: gregorian(firstWeekday: 1))
@@ -55,14 +61,24 @@ private func gregorian(firstWeekday: Int, timeZone: String = "Europe/Berlin") ->
 
     @Test func addingMonthsWrapsYears() {
         let calendar = gregorian(firstWeekday: 2)
-        #expect(CalendarMonth(year: 2026, month: 12).adding(months: 1, in: calendar) == CalendarMonth(year: 2027, month: 1))
-        #expect(CalendarMonth(year: 2026, month: 1).adding(months: -1, in: calendar) == CalendarMonth(year: 2025, month: 12))
+        #expect(CalendarMonth(year: 2026, month: 12).adding(months: 1, in: calendar) == CalendarMonth(
+            year: 2027,
+            month: 1
+        ))
+        #expect(CalendarMonth(year: 2026, month: 1).adding(months: -1, in: calendar) == CalendarMonth(
+            year: 2025,
+            month: 12
+        ))
     }
 
-    @Test func calendarDateFollowsCalendarTimeZone() {
+    @Test func calendarDateFollowsCalendarTimeZone() throws {
         // 23:30 UTC on Dec 3 is already Dec 4 in Berlin.
-        let instant = ISO8601DateFormatter().date(from: "2026-12-03T23:30:00Z")!
+        let instant = try #require(ISO8601DateFormatter().date(from: "2026-12-03T23:30:00Z"))
         #expect(CalendarDate(instant, in: gregorian(firstWeekday: 2)) == CalendarDate(year: 2026, month: 12, day: 4))
-        #expect(CalendarDate(instant, in: gregorian(firstWeekday: 2, timeZone: "UTC")) == CalendarDate(year: 2026, month: 12, day: 3))
+        #expect(CalendarDate(instant, in: gregorian(firstWeekday: 2, timeZone: "UTC")) == CalendarDate(
+            year: 2026,
+            month: 12,
+            day: 3
+        ))
     }
 }

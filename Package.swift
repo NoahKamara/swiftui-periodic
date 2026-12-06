@@ -21,11 +21,11 @@ let package = Package(
             name: "Periodic",
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
+            ]
         ),
         .testTarget(
             name: "PeriodicTests",
-            dependencies: ["Periodic"],
+            dependencies: ["Periodic"]
         ),
     ]
 )

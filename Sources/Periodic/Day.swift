@@ -1,3 +1,9 @@
+//
+//  Day.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 /// A single day cell, drawn with the environment ``CalendarDayStyle``.
@@ -34,12 +40,12 @@ public struct Day<Decoration: View>: View {
 
     public var body: some View {
         let context = context ?? standaloneContext
-        let isSelected = selection?.isSelected(date) ?? false
+        let isSelected = self.selection?.isSelected(self.date) ?? false
 
         let configuration = CalendarDayStyleConfiguration(
             date: date,
             label: .init(text: context.label),
-            decoration: .init(content: AnyView(decoration)),
+            decoration: .init(content: AnyView(self.decoration)),
             isToday: context.isToday,
             isSelected: isSelected,
             isInDisplayedMonth: context.isInDisplayedMonth,
@@ -48,17 +54,19 @@ public struct Day<Decoration: View>: View {
         )
         let isDisabled = context.isDisabled
 
-        var traits: AccessibilityTraits = selection == nil ? [] : .isButton
-        if isSelected { traits.formUnion(.isSelected) }
+        var traits: AccessibilityTraits = self.selection == nil ? [] : .isButton
+        if isSelected {
+            traits.formUnion(.isSelected)
+        }
 
         // A tap gesture rather than a Button: Button's machinery (style
         // resolution, large-content viewer, action modifiers) was a large share of
         // the cost of building a month. VoiceOver activates the tap gesture, and
         // the .isButton trait keeps the cell announced as a button.
-        return AnyView(style.makeBody(configuration: configuration))
+        return AnyView(self.style.makeBody(configuration: configuration))
             .contentShape(.rect)
             .onTapGesture {
-                selection?.select(date)
+                self.selection?.select(self.date)
             }
             .disabled(isDisabled)
             .accessibilityElement(children: .ignore)
@@ -74,7 +82,7 @@ extension Day {
         return DayContext(
             label: day.label,
             accessibilityLabel: day.accessibilityLabel,
-            isToday: date == .today(in: calendar),
+            isToday: self.date == .today(in: self.calendar),
             isWeekend: day.isWeekend,
             isDisabled: false,
             isInDisplayedMonth: true
@@ -82,8 +90,8 @@ extension Day {
     }
 }
 
-extension Day where Decoration == EmptyView {
-    public init(_ date: CalendarDate) {
+public extension Day where Decoration == EmptyView {
+    init(_ date: CalendarDate) {
         self.init(date) { EmptyView() }
     }
 }

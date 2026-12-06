@@ -1,3 +1,9 @@
+//
+//  CalendarDate.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import Foundation
 
 /// A day on the calendar, independent of time and time zone.
@@ -19,7 +25,9 @@ public struct CalendarDate: Hashable, Comparable, Sendable, Identifiable {
     public var month: Int
     public var day: Int
 
-    public var id: Self { self }
+    public var id: Self {
+        self
+    }
 
     public init(year: Int, month: Int, day: Int) {
         self.year = year
@@ -46,21 +54,21 @@ public struct CalendarDate: Hashable, Comparable, Sendable, Identifiable {
     }
 
     public var dateComponents: DateComponents {
-        DateComponents(year: year, month: month, day: day)
+        DateComponents(year: self.year, month: self.month, day: self.day)
     }
 
     /// The first instant of this day in `calendar`'s time zone.
     public func startDate(in calendar: Calendar = .current) -> Date {
-        calendar.date(from: dateComponents)!
+        calendar.date(from: self.dateComponents)!
     }
 
     /// The interval from the start of this day to the start of the next.
     public func interval(in calendar: Calendar = .current) -> DateInterval {
-        calendar.dateInterval(of: .day, for: startDate(in: calendar))!
+        calendar.dateInterval(of: .day, for: self.startDate(in: calendar))!
     }
 
     public func adding(days: Int, in calendar: Calendar = .current) -> CalendarDate {
-        let date = calendar.date(byAdding: .day, value: days, to: startDate(in: calendar))!
+        let date = calendar.date(byAdding: .day, value: days, to: self.startDate(in: calendar))!
         return CalendarDate(date, in: calendar)
     }
 

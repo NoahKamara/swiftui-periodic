@@ -1,3 +1,9 @@
+//
+//  Environment.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 extension EnvironmentValues {
@@ -37,19 +43,19 @@ struct EnvironmentCalendar: DynamicProperty {
 
     var wrappedValue: Calendar {
         var calendar = calendar
-        calendar.timeZone = timeZone
+        calendar.timeZone = self.timeZone
         return calendar
     }
 }
 
-extension View {
+public extension View {
     /// Disables selection of days for which `isDisabled` returns `true`.
     ///
     /// ```swift
     /// CalendarView(selection: $date) { Month() }
     ///     .calendarDateDisabled { $0 < .today() }
     /// ```
-    public func calendarDateDisabled(_ isDisabled: @escaping (CalendarDate) -> Bool) -> some View {
+    func calendarDateDisabled(_ isDisabled: @escaping (CalendarDate) -> Bool) -> some View {
         environment(\.calendarDateDisabled, isDisabled)
     }
 }

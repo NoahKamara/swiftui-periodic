@@ -1,3 +1,9 @@
+//
+//  CalendarView.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 /// A paged calendar that owns selection, the displayed month, and the visible
@@ -68,7 +74,12 @@ public struct CalendarView<Content: View>: View {
         visibleRange: Binding<DateInterval?>? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
-        self.init(selection: .single(selection), displayedMonth: displayedMonth, visibleRange: visibleRange, content: content)
+        self.init(
+            selection: .single(selection),
+            displayedMonth: displayedMonth,
+            visibleRange: visibleRange,
+            content: content
+        )
     }
 
     /// A calendar where tapping a day toggles it in a set of selected days.
@@ -78,7 +89,12 @@ public struct CalendarView<Content: View>: View {
         visibleRange: Binding<DateInterval?>? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
-        self.init(selection: .multiple(selection), displayedMonth: displayedMonth, visibleRange: visibleRange, content: content)
+        self.init(
+            selection: .multiple(selection),
+            displayedMonth: displayedMonth,
+            visibleRange: visibleRange,
+            content: content
+        )
     }
 
     /// A calendar without selection, for display only.
@@ -92,50 +108,54 @@ public struct CalendarView<Content: View>: View {
 
     /// How many pages to lay out on each side of `anchor`. Pages are lazy and
     /// keyed by offset, so only pages on screen compute their month.
-    private static var pageRadius: Int { 120 }
+    private static var pageRadius: Int {
+        120
+    }
 
     public var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(alignment: .top, spacing: 0) {
                 ForEach(-Self.pageRadius...Self.pageRadius, id: \.self) { offset in
                     VStack(spacing: 8) {
-                        content()
+                        self.content()
                     }
-                    .environment(\.displayedMonth, anchor.adding(months: offset, in: calendar))
+                    .environment(\.displayedMonth, self.anchor.adding(months: offset, in: self.calendar))
                     .containerRelativeFrame(.horizontal)
                 }
             }
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $page)
+        .scrollPosition(id: self.$page)
         .scrollIndicators(.hidden)
         .background {
             if let selection {
-                SelectionSync(binding: selection, coordinator: selectionCoordinator)
+                SelectionSync(binding: selection, coordinator: self.selectionCoordinator)
             }
         }
-        .environment(\.calendarSelection, selection == nil ? nil : selectionCoordinator)
-        .onAppear { publish(page) }
-        .onChange(of: page) { _, page in publish(page) }
-        .onChange(of: displayedMonthBinding?.wrappedValue) { _, month in
-            if let month { show(month) }
+        .environment(\.calendarSelection, self.selection == nil ? nil : self.selectionCoordinator)
+        .onAppear { self.publish(self.page) }
+        .onChange(of: self.page) { _, page in self.publish(page) }
+        .onChange(of: self.displayedMonthBinding?.wrappedValue) { _, month in
+            if let month {
+                self.show(month)
+            }
         }
     }
 
     private func month(at page: Int) -> CalendarMonth {
-        anchor.adding(months: page, in: calendar)
+        self.anchor.adding(months: page, in: self.calendar)
     }
 
     /// Pages to `month`, re-centering the page range first if it's out of reach.
     private func show(_ month: CalendarMonth) {
-        let offset = month.months(from: anchor, in: calendar)
-        guard offset != page else { return }
+        let offset = month.months(from: self.anchor, in: self.calendar)
+        guard offset != self.page else { return }
         if abs(offset) > Self.pageRadius {
-            anchor = month
-            page = 0
+            self.anchor = month
+            self.page = 0
         } else {
-            withAnimation { page = offset }
+            withAnimation { self.page = offset }
         }
     }
 
@@ -147,7 +167,7 @@ public struct CalendarView<Content: View>: View {
             displayedMonthBinding.wrappedValue = month
         }
         if let visibleRange {
-            let interval = month.gridInterval(in: calendar)
+            let interval = month.gridInterval(in: self.calendar)
             if visibleRange.wrappedValue != interval {
                 visibleRange.wrappedValue = interval
             }

@@ -1,3 +1,9 @@
+//
+//  Month.swift
+//
+//  Copyright © 2024 Noah Kamara.
+//
+
 import SwiftUI
 
 /// A grid of the days in one month: 6 weeks, starting on the calendar's first weekday.
@@ -25,22 +31,22 @@ public struct Month<DayContent: View>: View {
     }
 
     public var body: some View {
-        let month = month ?? displayedMonth ?? .current(in: calendar)
-        let days = GridCache.days(for: month, calendar: calendar, locale: locale)
-        let today = CalendarDate.today(in: calendar)
+        let month = month ?? self.displayedMonth ?? .current(in: self.calendar)
+        let days = GridCache.days(for: month, calendar: self.calendar, locale: self.locale)
+        let today = CalendarDate.today(in: self.calendar)
 
         Grid(horizontalSpacing: 0, verticalSpacing: 4) {
             ForEach(0..<days.count / 7, id: \.self) { week in
                 GridRow {
-                    ForEach(days[week * 7 ..< week * 7 + 7], id: \.date) { day in
-                        dayContent(day.date)
+                    ForEach(days[week * 7..<week * 7 + 7], id: \.date) { day in
+                        self.dayContent(day.date)
                             .frame(maxWidth: .infinity)
                             .environment(\.calendarDayContext, DayContext(
                                 label: day.label,
                                 accessibilityLabel: day.accessibilityLabel,
                                 isToday: day.date == today,
                                 isWeekend: day.isWeekend,
-                                isDisabled: dateDisabled?(day.date) ?? false,
+                                isDisabled: self.dateDisabled?(day.date) ?? false,
                                 isInDisplayedMonth: month.contains(day.date)
                             ))
                     }
@@ -51,8 +57,8 @@ public struct Month<DayContent: View>: View {
     }
 }
 
-extension Month where DayContent == Day<EmptyView> {
-    public init(_ month: CalendarMonth? = nil) {
+public extension Month where DayContent == Day<EmptyView> {
+    init(_ month: CalendarMonth? = nil) {
         self.init(month) { Day($0) }
     }
 }
