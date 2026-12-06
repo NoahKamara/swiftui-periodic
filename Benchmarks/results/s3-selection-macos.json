@@ -1,0 +1,69 @@
+{
+ "device": "hammerhead",
+ "platform": "macOS",
+ "runs": 3,
+ "scenarios": {
+  "dataReload": {
+   "dayBodiesPerOp": 42,
+   "decorationBodiesPerOp": 42,
+   "deferredPerOp": 0,
+   "maxMs": 16.935791674768552,
+   "meanMs": 13.426247915049316,
+   "medianMs": 14.593541665817611,
+   "n": 20,
+   "p90Ms": 16.164791668416
+  },
+  "jump": {
+   "dayBodiesPerOp": 141.75,
+   "decorationBodiesPerOp": 42,
+   "deferredPerOp": 0,
+   "maxMs": 55.661166668869555,
+   "meanMs": 47.84410417050822,
+   "medianMs": 50.01375000574626,
+   "n": 8,
+   "p90Ms": 55.661166668869555
+  },
+  "mount": {
+   "dayBodiesPerOp": 126,
+   "decorationBodiesPerOp": 126,
+   "deferredPerOp": 0,
+   "maxMs": 56.0400416579796,
+   "meanMs": 51.70729513702099,
+   "medianMs": 53.520208326517604,
+   "n": 12,
+   "p90Ms": 55.01412499870639
+  },
+  "paging": {
+   "dayBodiesPerOp": 283.3333333333333,
+   "decorationBodiesPerOp": 106.33333333333333,
+   "deferredPerOp": 0,
+   "hitchRatioMsPerS": 116.3342968679708,
+   "hitches": 36,
+   "maxMs": 80.38850000593811,
+   "meanMs": 65.65578472266982,
+   "medianMs": 68.41229167184792,
+   "n": 12,
+   "p90Ms": 79.6237500035204
+  },
+  "parentUpdate": {
+   "dayBodiesPerOp": 42,
+   "decorationBodiesPerOp": 0,
+   "deferredPerOp": 0,
+   "maxMs": 15.69716667290777,
+   "meanMs": 10.117376042398973,
+   "medianMs": 10.68545832822565,
+   "n": 40,
+   "p90Ms": 15.105791666428559
+  },
+  "select": {
+   "dayBodiesPerOp": 44,
+   "decorationBodiesPerOp": 0,
+   "deferredPerOp": 0,
+   "maxMs": 19.253041667980142,
+   "meanMs": 16.051736459121457,
+   "medianMs": 15.881916668149643,
+   "n": 40,
+   "p90Ms": 18.12929166771937
+  }
+ }
+}

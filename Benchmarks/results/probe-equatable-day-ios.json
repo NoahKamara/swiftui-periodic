@@ -1,0 +1,69 @@
+{
+ "device": "iPhone 18 Pro",
+ "platform": "iOS Simulator",
+ "runs": 3,
+ "scenarios": {
+  "dataReload": {
+   "dayBodiesPerOp": 42,
+   "decorationBodiesPerOp": 42,
+   "deferredPerOp": 0,
+   "maxMs": 13.541291671572253,
+   "meanMs": 7.981860415748088,
+   "medianMs": 7.461999994120561,
+   "n": 20,
+   "p90Ms": 12.371208329568617
+  },
+  "jump": {
+   "dayBodiesPerOp": 47.25,
+   "decorationBodiesPerOp": 42,
+   "deferredPerOp": 0,
+   "maxMs": 33.117166662123054,
+   "meanMs": 25.992015625888598,
+   "medianMs": 25.891375000355765,
+   "n": 8,
+   "p90Ms": 33.117166662123054
+  },
+  "mount": {
+   "dayBodiesPerOp": 126,
+   "decorationBodiesPerOp": 126,
+   "deferredPerOp": 0,
+   "maxMs": 30.80979167134501,
+   "meanMs": 24.860468747647246,
+   "medianMs": 26.515749996178783,
+   "n": 12,
+   "p90Ms": 29.298458335688338
+  },
+  "paging": {
+   "dayBodiesPerOp": 112.75,
+   "decorationBodiesPerOp": 112.75,
+   "deferredPerOp": 0,
+   "hitchRatioMsPerS": 58.61966346667457,
+   "hitches": 16,
+   "maxMs": 39.35970833117608,
+   "meanMs": 32.40758333413396,
+   "medianMs": 34.01270833273884,
+   "n": 12,
+   "p90Ms": 35.01691667770501
+  },
+  "parentUpdate": {
+   "dayBodiesPerOp": 0,
+   "decorationBodiesPerOp": 0,
+   "deferredPerOp": 0,
+   "maxMs": 9.757333333254792,
+   "meanMs": 6.984836458286736,
+   "medianMs": 7.648041661013849,
+   "n": 40,
+   "p90Ms": 9.106958328629844
+  },
+  "select": {
+   "dayBodiesPerOp": 2,
+   "decorationBodiesPerOp": 0,
+   "deferredPerOp": 0,
+   "maxMs": 11.683541670208797,
+   "meanMs": 7.729450000624638,
+   "medianMs": 8.653124998090789,
+   "n": 40,
+   "p90Ms": 10.503500001505017
+  }
+ }
+}
